@@ -46,6 +46,13 @@ body{position:relative}
 .job ul{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}.job b{font-weight:600}
 .job .kit{margin:24px 0 0;padding-top:14px;border-top:1px solid #c9c6c0;color:#5d5a55;font-size:16px}
 @media(min-width:861px){.job .pts{display:block;columns:2;column-gap:44px}.job .pts li{break-inside:avoid;margin-bottom:14px}}.job .pts li{padding-left:18px;position:relative}.job .pts li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--c)}
+.lit{position:absolute;inset:0 0 auto;height:calc(var(--u)*.2246);background:url(cable.webp) 0 0/auto 100% repeat-x;pointer-events:none}
+#work>.lit,#education>.lit{grid-column:auto}
+.lit i{position:absolute;inset:0;background:linear-gradient(90deg,var(--a),var(--b));mix-blend-mode:multiply}
+.lit u{position:absolute;inset:-26px 0;background:linear-gradient(90deg,var(--a),var(--b));opacity:.8;filter:blur(14px);-webkit-mask:linear-gradient(transparent 12%,#000 50%,transparent 88%);mask:linear-gradient(transparent 12%,#000 50%,transparent 88%)}
+.spark{position:absolute;top:calc(var(--u)*.1123);width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle,#fff 0 4%,color-mix(in srgb,var(--h) 75%,#fff) 9%,color-mix(in srgb,var(--h) 45%,transparent) 22%,transparent 66%);opacity:0;pointer-events:none}
+.hang{transition:filter .7s}.hang.on{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--gl) 60%,transparent));animation:nudge 1.9s ease-out}
+@keyframes nudge{0%{transform:rotate(0)}18%{transform:rotate(3.4deg)}42%{transform:rotate(-2.2deg)}66%{transform:rotate(1.1deg)}84%{transform:rotate(-.5deg)}to{transform:rotate(0)}}
 footer{margin-top:clamp(24px,4vw,56px);padding:clamp(40px,5vw,72px) var(--g) 32px;border-top:1px solid #353331;color:var(--dim);font-size:15px}footer p{margin:0}footer .ln{display:flex;flex-wrap:wrap;gap:6px 40px;margin-bottom:clamp(36px,5vw,64px)}footer .ln a{color:var(--ink);font-size:clamp(28px,3.6vw,48px);font-weight:600;line-height:1.25;letter-spacing:-.03em;text-decoration:none}footer .ln a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px}footer div p:first-child{color:var(--ink)}
 @media(max-width:860px){#work,#education{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--u)*.7)}.sec{--u:96px}#education>div{grid-column:1}.sec h2{margin-bottom:.45em}
  #work .hang{right:-6px;width:calc(var(--u)*1.5);top:calc(var(--u)*-.1);clip-path:none}#education .hang{left:auto;right:-8px;width:calc(var(--u)*2.1);top:calc(var(--u)*-.09)}
@@ -53,12 +60,12 @@ footer{margin-top:clamp(24px,4vw,56px);padding:clamp(40px,5vw,72px) var(--g) 32p
  .job ul{grid-template-columns:minmax(0,1fr);gap:14px}.job .strip{padding:10px 20px}.job .bd{padding:22px 20px}}
 </style>
 <main>
-<section class="sec" id="work"><img class="hang" src="dna-hang.webp" alt=""><div><h2>Work</h2>
+<section class="sec" id="work"><div class="lit" aria-hidden="true"><u></u><i></i></div><b class="spark" aria-hidden="true"></b><img class="hang" src="dna-hang.webp" alt=""><div><h2>Work</h2>
 <article class="job" style="--c:#1238e0"><p class="strip"><span>Seattle, WA</span><span>March 2026 to now</span></p><div class="bd"><h3>Seattle Children's Research Institute</h3><p class="role">Undergraduate Research Assistant, McDermott Lab</p>
 <ul class="pts"><li>Built genome-scale metabolic models of T. cruzi in Python (COBRApy, flux balance analysis), solving linear programs to simulate in-silico gene knockouts and identify essential genes</li><li>Applied protein language models (ProGen) to predict functions of uncharacterized T. cruzi genes</li><li>Built SharkDesign, a Python tool that automates CRISPR C-terminal tagging design from genome and GFF files: homology-arm primers, ranked guide RNAs with re-cut analysis, and primer3 genotyping pairs</li><li>Implemented genome-wide off-target screening (seed-free mismatch search) and BLAST-based paralog detection, plus a regression suite that reproduces 5 hand-verified genes exactly</li></ul></div></article>
 <article class="job" style="--c:#f5b81c;--t:#1a1400"><p class="strip"><span>Federal Way, WA</span><span>July 2023 to June 2025</span></p><div class="bd"><h3>Northwest Nuclear Laboratories</h3><p class="role">Laboratory Technician</p>
 <ul class="pts"><li>Built real-time telemetry and data acquisition for a fusion reactor platform using LabJack T7 controllers and DAQFactory</li><li>Designed an operator GUI with live dials, trend graphs, and a SCRAM emergency-shutdown control</li><li>Led a team upgrading the RIC-9000 cooling, gas-flow, and shielding systems</li><li>Co-authored a 20-page paper on the platform’s design, supporting Boron Neutron Capture Therapy research</li></ul></div></article></div></section>
-<section class="sec" id="education"><img class="hang" src="cap-hang.webp" alt=""><div><h2>Education</h2>
+<section class="sec" id="education"><div class="lit" aria-hidden="true"><u></u><i></i></div><b class="spark" aria-hidden="true"></b><img class="hang" src="cap-hang.webp" alt=""><div><h2>Education</h2>
 <article class="job" style="--c:#5a34c4"><p class="strip"><span>Seattle, WA</span><span>August 2025 to June 2028 (expected)</span></p><div class="bd"><h3>University of Washington</h3><p class="role">B.S. Computer Science, GPA 3.8</p>
 <ul><li>Hardware/Software Interface (CSE&nbsp;351)</li><li>Systems Programming (CSE&nbsp;333)</li><li>Software Design (CSE&nbsp;331)</li><li>Data Structures and Parallelism (CSE&nbsp;332)</li><li>Probability (CSE&nbsp;312)</li></ul></div></article></div></section>
 </main>
@@ -89,6 +96,18 @@ const paint=()=>{const X=Math.round(p.x-S/2),Y=Math.round(p.y-S/2),mx=p.x-X,my=p
  x.lineWidth=1;x.strokeStyle='#2a2928';x.stroke(path);const g=x.createRadialGradient(mx,my,0,mx,my,R);for(const[o,a]of[[0,.42],[.25,.27],[.55,.09],[.8,.02],[1,0]])g.addColorStop(o,`rgba(190,205,255,${a})`);x.strokeStyle=g;x.stroke(path)};
 const step=()=>{const tx=cur.x,ty=cur.y+scrollY,k=still?1:.16;p.x+=(tx-p.x)*k;p.y+=(ty-p.y)*k;paint();if(Math.hypot(tx-p.x,ty-p.y)>.3)requestAnimationFrame(step);else run=0},kick=()=>{if(!run&&cur){run=1;requestAnimationFrame(step)}};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;cur={x:e.clientX,y:e.clientY};p??={x:cur.x,y:cur.y+scrollY};c.style.opacity=1;kick()});addEventListener('scroll',kick,{passive:true});document.documentElement.addEventListener('pointerleave',()=>c.style.opacity=0);let bw=box.clientWidth;addEventListener('resize',()=>{if(box.clientWidth===bw)return;bw=box.clientWidth;fit();if(p)paint()});fit()}
+// ---------- Cable lighting: how far the charge has travelled follows the scroll ----------
+const FX=window.FX={mode:0,p:0,phase:0,energy:0,y:scrollY},BLUE='#3f74ff',RUN=['#3f74ff','#08c95c','#ff3d9e','#ff2414','#ff7a12','#8a4dff'],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const SECS=[['work',0,'#2f62ff','#f5b81c'],['education',1,'#ff5fb0','#8a55ff']].map(([id,flip,a,b])=>{const e=$(id);return{e,flip,a,b,q:0,lit:e.querySelector('.lit'),spark:e.querySelector('.spark'),img:e.querySelector('.hang')}});
+const setFx=n=>{FX.mode=n;for(const s of SECS){const[a,b]=n===0?[BLUE,BLUE]:[s.a,s.b];s.lit.style.setProperty('--a',s.flip?b:a);s.lit.style.setProperty('--b',s.flip?a:b);s.end=b;s.img.style.setProperty('--gl',b);s.q=-1}};
+setFx(1);
+const strips=dt=>{const vh=innerHeight,k=still?1:1-.79**dt;for(const s of SECS){const t=clamp((vh*.86-s.e.getBoundingClientRect().top)/(vh*.52));const old=s.q;s.q=old<0?t:old+(t-old)*k;if(Math.abs(t-s.q)<.0005)s.q=t;
+ const W=s.e.clientWidth,q=s.q,x=(s.flip?1-q:q)*W,on=q>.001&&q<.999;
+ if(FX.mode===2){const w=Math.max(W*.24,170),l=s.flip?x:x-w,rt=W-(s.flip?x+w:x);s.lit.style.clipPath=on?`inset(-40px ${rt}px -40px ${l}px)`:'inset(0 100% 0 0)'}
+ else s.lit.style.clipPath=s.flip?`inset(-40px 0 -40px ${x}px)`:`inset(-40px ${W-x}px -40px 0)`;
+ s.spark.style.left=x+'px';s.spark.style.opacity=on?1:0;s.spark.style.setProperty('--h',FX.mode===0?BLUE:s.end);
+ const c=s.img.offsetLeft+s.img.offsetWidth/2,hit=q>0&&(s.flip?x<=c:x>=c);if(hit!==!!s.hit){s.hit=hit;s.img.classList.toggle('on',hit)}}};
+{let l=0;const f=t=>{const dt=Math.min((t-l)/16.7,3);l=t;const y=scrollY,d=y-FX.y;FX.y=y;FX.phase+=d/innerHeight*.42;FX.energy=clamp(FX.energy*.955**dt+Math.abs(d)/260);strips(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
 // ---------- Project overviews ----------
 const INFO={
 chip:{t:'qwen-infer',d:'December 2026 to now',k:'Python, MLX, Metal',l:[['GitHub','https://github.com/Rishavrang/qwen-infer']],n:['27B parameters','the biggest model I want running on a fanless 16 GB MacBook Air.'],
@@ -105,7 +124,7 @@ let L;const plan=()=>{const W=$('top').clientWidth,m=W<760,wide=m?4.6:9,U=W/wide
  const rows=m?[['chip','brain'],['phone'],['case','cap']]:[['chip','brain','phone'],['case','cap']],gap=m?3.42:3.85,at={};
  rows.forEach((r,i)=>r.forEach((id,j)=>at[id]={x:r.length===3?(j-1)*2.95:r.length===2?(j-.5)*(m?2.1:4.6)+(m&&i===rows.length-1?.32:0):0,row:i,y:first+i*gap}));
  return{W,m,U,wide,pad,s,nt,tag,first,gap,rows,at,k,H:first+rows.length*gap+(m?.1:-.15)}};
-const place=()=>{L=plan();$('top').style.height=L.H*L.U+'px';$('tag').style.top=L.tag*L.U-6+'px';$('projects').style.top=(L.first-.5)*L.U+'px';for(const i of IDS){const a=L.at[i],e=$('l-'+i);e.style.left=(a.x+L.wide/2)*L.U+'px';e.style.top=(a.y+(a.row===L.rows.length-1?(L.m?2.42:2.75):(L.m?2.72:3.24)))*L.U+'px'}};place();
+const place=()=>{L=plan();$('top').style.height=L.H*L.U+'px';$('tag').style.top=L.nt+L.s*(L.m?1.8:1.67)+'px';$('projects').style.top=(L.first-.5)*L.U+'px';for(const i of IDS){const a=L.at[i],e=$('l-'+i);e.style.left=(a.x+L.wide/2)*L.U+'px';e.style.top=(a.y+(a.row===L.rows.length-1?(L.m?2.42:2.75):(L.m?2.72:3.24)))*L.U+'px'}};place();
 // ---------- Name made of grains ----------
 const cv=$('name'),cx=cv.getContext('2d'),COL=['#f1f0ee','#19c46a','#ff6bb0','#ff3b2f','#5b8cff'];
 let P=[],W,H,D,R=120,m={x:-999,y:-999,on:0},trail=[],awake=0;
@@ -153,19 +172,42 @@ const hook=(id,links,yaw,sway)=>{const hang=new T.Group(),spin=new T.Group();s.a
  spin.position.y=-.54-links*.27;const ring=add(spin,new T.TorusGeometry(.27,.04,18,72),chrome);ring.rotation.y=Math.PI/2;ring.position.y=.06;
  const o={id,hang,spin,pitch:new T.Group(),yaw,vy:0,tilt:0,sw:0,vs:0,sway,base:0};spin.add(o.pitch);objs.push(o);return o};
 const plug=new T.Group();{const g=(a,b,m)=>add(plug,a,m);const cy=(r0,r1,h,y,m)=>{const o=g(new T.CylinderGeometry(r0,r1,h,32),0,m);o.position.y=y;return o},dark=new T.MeshPhysicalMaterial({color:0xf1efe9,roughness:.35,clearcoat:.6});cy(.12,.13,.3,-.1,dark);const b=cy(.2,.2,.5,-.48,dark);b.scale.z=.55;const e=cy(.2,.2,.02,-.735,chrome);e.scale.z=.55;const t=cy(.135,.135,.27,-.86,chrome);t.scale.z=.36}s.add(plug);
+const LU={uP:{value:0},uMode:{value:0},uPh:{value:0},uE:{value:0},uC:{value:RUN.map(c=>new T.Color(c))},uS:{value:[0,.3,.4,.5,.75,.88]},uB:{value:new T.Color(BLUE)}};
+const GL=`varying float vCu;uniform float uP,uMode,uPh,uE;uniform vec3 uC[6];uniform float uS[6];uniform vec3 uB;
+vec3 runC(float u){vec3 c=uC[0];for(int i=1;i<6;i++)c=mix(c,uC[i],smoothstep(uS[i]-.07,uS[i]-.005,u));return c;}
+vec2 litM(float u){if(uMode<1.5){float a=smoothstep(uP+.001,uP-.009,u)*step(.0001,uP);return vec2(a,a*exp(min(u-uP,0.)*330.));}
+ float m=0.,h=0.;for(int i=0;i<5;i++){float d=fract(uPh+float(i)*.2)-u;d=d<0.?d+1.:d;if(d<.2){float t=smoothstep(0.,.007,d);m=max(m,t*exp(-d*24.));h=max(h,t*exp(-d*260.));}}return vec2(m,h)*uE;}
+vec3 litC(float u){return uMode<.5?uB:runC(u);}`;
+cableMat.onBeforeCompile=q=>{Object.assign(q.uniforms,LU);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying float vCu;').replace('#include <begin_vertex>','#include <begin_vertex>\nvCu=uv.x;');
+ q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\n'+GL).replace('#include <color_fragment>','#include <color_fragment>\nvec2 lm=litM(vCu);float weave=diffuseColor.g;diffuseColor.rgb*=mix(1.,.12,clamp(lm.x,0.,1.));').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=(litC(vCu)*1.15*lm.x+vec3(1.)*lm.y*1.5)*(.25+.9*weave);')};
+const haloMat=new T.ShaderMaterial({uniforms:LU,transparent:true,depthWrite:false,vertexShader:'varying float vCu;varying vec3 vN,vV;void main(){vCu=uv.x;vec4 m=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-m.xyz;gl_Position=projectionMatrix*m;}',fragmentShader:GL+'varying vec3 vN,vV;void main(){vec2 m=litM(vCu);float f=pow(clamp(dot(normalize(vN),normalize(vV)),0.,1.),3.2);vec3 c=mix(litC(vCu),vec3(1.),m.y*.6);gl_FragColor=vec4(c,f*(m.x*.34+m.y*.5));\n#include <colorspace_fragment>\n}'});
+const gc=document.createElement('canvas');gc.width=gc.height=128;{const g=gc.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);for(const[o,a]of[[0,1],[.08,.95],[.2,.42],[.45,.13],[1,0]])q.addColorStop(o,`rgba(255,255,255,${a})`);g.fillStyle=q;g.fillRect(0,0,128,128)}
+const gt=new T.CanvasTexture(gc),orbs=[0,1,2,3,4].map(()=>{const g=new T.Group(),m=(z,op)=>{const o=new T.Sprite(new T.SpriteMaterial({map:gt,transparent:true,depthWrite:false,depthTest:false,opacity:op,toneMapped:false}));o.scale.setScalar(z);o.renderOrder=3;g.add(o);return o};g.a=m(1.7,.9);g.b=m(.55,1);s.add(g);return g});
+const lamp=new T.PointLight(BLUE,0,4.5,1.6);s.add(lamp);let halo,table=[],total=1;
+const headAt=f=>{let a=0,b=table.length-1;while(b-a>1){const c=a+b>>1;table[c].k<f?a=c:b=c}return table[b]?.u??0};
+const light=dt=>{const vh=innerHeight,H=L.H*L.U,f=clamp((scrollY+vh*.04)/Math.max(H-vh*.9,1)),k=still?1:1-.81**dt,to=headAt(f);FX.p+=(to-FX.p)*k;if(Math.abs(to-FX.p)<.0002)FX.p=to;
+ LU.uP.value=FX.p>=.999?1.01:FX.p;LU.uMode.value=FX.mode;LU.uPh.value=FX.phase;LU.uE.value=still?1:FX.energy;
+ const col=u=>{let i=0;while(i<5&&u>LU.uS.value[i+1]-.035)i++;return LU.uC.value[i]},h=FX.mode===2?null:FX.p;
+ if(h!==null&&h>.002&&h<.999){curve.getPointAt(h,lamp.position);lamp.position.z+=.55;lamp.color.copy(FX.mode?col(h):LU.uB.value);lamp.intensity=7}else lamp.intensity=0;
+ orbs.forEach((g,i)=>{const u=h!==null?(i?-1:h):(((FX.phase+i*.2)%1)+1)%1,e=h!==null?1:LU.uE.value;g.visible=u>.002&&u<.998&&e>.02;if(!g.visible)return;curve.getPointAt(u,g.position);g.position.z+=.12;g.a.material.color.copy(FX.mode?col(u):LU.uB.value);g.a.material.opacity=.9*e;g.b.material.opacity=e;g.scale.setScalar(FX.mode===2?.72:1)});
+ for(const o of objs){const on=FX.mode===2?[0,1,2,3,4].some(i=>{const d=((FX.phase+i*.2)%1+1)%1-o.u;return d>=0&&d<.03}):FX.p>=o.u;if(on!==!!o.lit){o.lit=on;if(on&&!still)o.vs+=(o.u*97%2>1?1:-1)*.007}}
+ if(plugTip)plugTip.emissive.set(FX.mode<2&&FX.p>=.995?(FX.mode?'#9a63ff':BLUE):'#000')};
+const plugTip=plug.children.at(-1).material=chrome.clone();
 let cable,curve;
 const route=()=>{const p=[],v=(x,y,z=0)=>p.push(new T.Vector3(x,-y,z)),E=L.wide/2,f=L.first,b=L.m?.62:1;
  if(L.m){v(E+.9,.7,-.1);v(E-.2,.72,-.1);for(let i=0;i<=8;i++){const a=Math.PI*(.5+i/8*1.5);v(E-.85+.36*Math.cos(a),.4+.32*Math.sin(a),-.12+i/8*.32)}v(E-.42,.85,.2);v(E-.25,1.4,.12);v(E-.24,f-.35)}
  else{v(E+1.2,1.42,-.18);v(E-.1,1.5,-.18);v(E-.8,1.52,-.18);for(let i=0;i<=8;i++){const a=Math.PI*(.5+i/8*1.5);v(E-1.42+.66*Math.cos(a),.92+.6*Math.sin(a),-.18+i/8*.42)}v(E-.7,1.55,.25);v(E-.52,2.2,.2);v(E-.36,2.8,.1);v(E-.42,f-.5)}
  L.rows.forEach((row,i)=>{const d=i%2?1:-1,y=f+i*L.gap,X=E*(L.m?.8:.8);for(const q of[-1,-.6,-.2,.2,.6,1])v(q*d*X,y+.0-(q*q)*(L.m?.12:.26));
   if(i<L.rows.length-1){v(d*(E+.12),y+.22);v(d*(E+.3),y+L.gap*.5);v(d*(E+.05),y+L.gap-.62)}else{v(d*(E-(L.m?.3:.42)),y+.02);v(d*(E-(L.m?.2:.3)),y+.5);v(d*(E-(L.m?.22:.32)),y+(L.m?.75:.95))}});
- curve=new T.CatmullRomCurve3(p,false,'centripetal');const len=curve.getLength(),seg=Math.round(len*34);if(cable){cable.geometry.dispose();s.remove(cable)}bt.repeat.set(len*9.5,5);ct.repeat.copy(bt.repeat);cable=new T.Mesh(new T.TubeGeometry(curve,seg,.085,18),cableMat);cable.castShadow=cable.receiveShadow=true;s.add(cable);
- const pts=curve.getSpacedPoints(1600);for(const o of objs){const a=L.at[o.id];let best=1e9,q;for(const t of pts){const e=Math.abs(t.x-a.x)*4+Math.abs(-t.y-a.y);if(e<best){best=e;q=t}}o.hang.position.copy(q);o.hang.scale.setScalar(L.k)}
+ curve=new T.CatmullRomCurve3(p,false,'centripetal');const len=curve.getLength(),seg=Math.round(len*34);if(cable){cable.geometry.dispose();s.remove(cable)}bt.repeat.set(len*9.5,5);ct.repeat.copy(bt.repeat);cable=new T.Mesh(new T.TubeGeometry(curve,seg,.085,18),cableMat);cable.castShadow=cable.receiveShadow=true;s.add(cable);if(halo){halo.geometry.dispose();s.remove(halo)}halo=new T.Mesh(new T.TubeGeometry(curve,Math.round(len*14),.24,20),haloMat);halo.renderOrder=2;s.add(halo);
+ table=[];{let top=0;const y0=-curve.getPointAt(0).y,ye=L.H-.9;for(let i=0;i<=900;i++){const q=curve.getPointAt(i/900);top=Math.max(top,(-q.y-y0)/(ye-y0));table.push({u:i/900,k:.55*top+.45*i/900})}const m=table.at(-1).k;table.forEach(t=>t.k/=m)}
+ const pts=curve.getSpacedPoints(1600);for(const o of objs){const a=L.at[o.id];let best=1e9,q;for(const t of pts){const e=Math.abs(t.x-a.x)*4+Math.abs(-t.y-a.y);if(e<best){best=e;q=t}}o.hang.position.copy(q);o.u=pts.indexOf(q)/1600;o.hang.scale.setScalar(L.k)}
+ LU.uS.value=[0,...IDS.map(i=>L.at[i].row===2?L.at[i]:L.at[i]).map((a,i)=>objs.find(o=>o.id===IDS[i]).u)];const ord=IDS.map((id,i)=>[LU.uS.value[i+1],RUN[i+1]]).sort((a,b)=>a[0]-b[0]);LU.uS.value=[0,...ord.map(o=>o[0])];LU.uC.value=[new T.Color(RUN[0]),...ord.map(o=>new T.Color(o[1]))];
  const e=curve.getPoint(1),t=curve.getTangent(1);plug.position.copy(e);plug.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),t);plug.scale.setScalar(L.m?.62:1);
  key.target.position.set(0,-L.H/2,0);key.position.set(-3.5,-L.H/2+7,9);const c=key.shadow.camera,h=L.H/2+1.5;Object.assign(c,{left:-E-1.5,right:E+1.5,top:h,bottom:-h,near:1,far:26});c.updateProjectionMatrix()};
 let drag=null,down=null;
 const size=()=>{const w=L.W,h=L.H*L.U;r.setPixelRatio(Math.min(devicePixelRatio||1,2,Math.sqrt(7e6/(w*h))));r.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,-L.H/2,L.H/2/Math.tan(8*Math.PI/180));cam.lookAt(0,-L.H/2,0);cam.updateProjectionMatrix();route();draw()};
-const draw=()=>{for(const o of objs){o.spin.rotation.y=o.yaw;o.pitch.rotation.x=o.base+o.tilt;o.hang.rotation.z=o.sw}r.render(s,cam)};
+const draw=(dt=1)=>{light(dt);for(const o of objs){o.spin.rotation.y=o.yaw;o.pitch.rotation.x=o.base+o.tilt;o.hang.rotation.z=o.sw}r.render(s,cam)};
 const tint={value:new T.Color('#a50d08')},board={value:new T.Color('#07803f')},pink={value:new T.Color('#ff5fa8')};
 window.createImageBitmap=undefined; // load textures as plain images, which every host allows
 const load=new GLTFLoader();load.setMeshoptDecoder(MeshoptDecoder);const chipP=load.loadAsync('chip.glb'),brainP=load.loadAsync('brain.glb'),phone=(await load.loadAsync('phone.glb')).scene;
@@ -266,7 +308,7 @@ const g=$('gl'),pick=e=>{const b=g.getBoundingClientRect(),x=(e.clientX-b.left)/
 g.onpointerdown=e=>{const o=pick(e);if(!o)return;drag={o,x:e.clientX,y:e.clientY};down=[e.clientX,e.clientY,o];g.setPointerCapture(e.pointerId)};
 g.onpointermove=e=>{if(!drag){g.style.cursor=pick(e)?'pointer':'';return}const o=drag.o,dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;o.vy=dx*.008;o.yaw+=o.vy;o.vs+=dx*.0006;if(e.pointerType==='mouse')o.tilt=T.MathUtils.clamp(o.tilt+dy*.005,-.8,.5);if(still)draw()};
 g.onpointerup=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)open(down[2].id);drag=down=null};g.onpointercancel=()=>drag=down=null;
-let last=0;const go=t=>{const d=Math.min((t-last)/16.7,3);last=t;if($('top').getBoundingClientRect().bottom>0&&!$('dlg').open){for(const o of objs){if(drag?.o!==o){o.yaw+=o.vy*d;o.vy*=.95**d}o.vs+=(-o.sw*.012+Math.sin(t/1700+o.sway)*.00006)*d;o.vs*=.985**d;o.sw+=o.vs*d}draw()}requestAnimationFrame(go)};if(!still)requestAnimationFrame(go);
+let last=0;const go=t=>{const d=Math.min((t-last)/16.7,3);last=t;if($('top').getBoundingClientRect().bottom>0&&!$('dlg').open){for(const o of objs){if(drag?.o!==o){o.yaw+=o.vy*d;o.vy*=.95**d}o.vs+=(-o.sw*.012+Math.sin(t/1700+o.sway)*.00006)*d;o.vs*=.985**d;o.sw+=o.vs*d}draw(d)}requestAnimationFrame(go)};if(!still)requestAnimationFrame(go);else addEventListener('scroll',()=>draw());window.FXdraw=draw;window.setFx=setFx;
 window.resize3d=size;
 }catch(e){console.error(e)}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('top').clientWidth!==L.W){place();build();window.resize3d?.()}},140)});
