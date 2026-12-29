@@ -32,7 +32,7 @@ body{position:relative}
 .lab::before,.lab::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .2s;z-index:-1}.lab{isolation:isolate}
 .lab::before{--d:color-mix(in srgb,var(--c) 62%,#000);--m:color-mix(in srgb,var(--c) 90%,#000);--l:color-mix(in srgb,var(--c) 38%,#fff);background:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 3px),linear-gradient(102deg,var(--d) -4%,var(--m) 12%,var(--l) 27%,var(--m) 41%,var(--c) 52%,var(--l) 66%,var(--m) 80%,var(--d) 104%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,#fff),inset 0 0 0 3px color-mix(in srgb,var(--c) 48%,#000),inset 0 5px 4px -2px rgba(255,255,255,.4),inset 0 -5px 5px -2px rgba(0,0,0,.3)}
 .lab::after{background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.85) 49%,rgba(255,255,255,.25) 54%,transparent 62%) 130% 0/260% 100% no-repeat}
-.lab.hot,.lab:focus-visible{color:#120f0e;text-shadow:0 1px 0 rgba(255,255,255,.45);z-index:2}.lab.hot::before,.lab.hot::after,.lab:focus-visible::before{opacity:1}.lab.hot::after{animation:sheen .8s .08s ease-out both}@keyframes sheen{from{background-position:130% 0}to{background-position:-40% 0}}
+.one .lab{pointer-events:none}.lab.hot,.lab:focus-visible{color:#120f0e;text-shadow:0 1px 0 rgba(255,255,255,.45);z-index:2}.lab.hot::before,.lab.hot::after,.lab:focus-visible::before{opacity:1}.lab.hot::after{animation:sheen .8s .08s ease-out both}@keyframes sheen{from{background-position:130% 0}to{background-position:-40% 0}}
 #spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent calc(var(--r,200px)*.86),rgba(20,19,18,.8) calc(var(--r,200px)*1.25))}#spot.hot{opacity:1}
 </style>
 <header id="top"><h1 class="sr">Rishav Rangapure</h1><canvas id="gl" aria-hidden="true"></canvas><canvas id="name" aria-hidden="true"></canvas><p id="tag">CS @ UW - Seattle</p><span id="projects"></span><div id="spot" aria-hidden="true"></div>
@@ -135,8 +135,10 @@ const IDS=['chip','brain','phone','case','cap'];IDS.forEach(i=>$('l-'+i).onclick
 let L;const plan=()=>{const W=$('top').clientWidth,m=W<760,wide=m?4.6:9,U=W/wide,pad=Math.max(W*.04,16),s=m?(W-2*pad)/5.15:W*.158,nt=m?6:4,end=(nt+s*1.86)/U,tag=end+.06,first=tag+(m?.62:.62),k=m?.74:.86;
  const rows=m?[['chip','brain'],['phone'],['case','cap']]:[['chip','brain','phone'],['case','cap']],gap=m?3.42:3.85,at={};
  rows.forEach((r,i)=>r.forEach((id,j)=>at[id]={x:r.length===3?(j-1)*2.95:r.length===2?(j-.5)*(m?2.1:4.6)+(m&&i===rows.length-1?.32:0):0,row:i,y:first+i*gap}));
- return{W,m,U,wide,pad,s,nt,tag,first,gap,rows,at,k,H:first+rows.length*gap+(m?.1:-.15)}};
-const place=()=>{L=plan();$('top').style.height=L.H*L.U+'px';$('tag').style.top=L.nt+L.s*(L.m?1.8:1.67)+'px';$('projects').style.top=(L.first-.5)*L.U+'px';for(const i of IDS){const a=L.at[i],e=$('l-'+i);e.style.left=(a.x+L.wide/2)*L.U+'px';e.style.top=(a.y+(a.row===L.rows.length-1?(L.m?2.42:2.75):(L.m?2.72:3.24)))*L.U+'px'}};place();
+ return{W,m,U,wide,pad,s,nt,tag,first,gap,rows,at,k,H:first+rows.length*gap+(m?-.25:-.45)}};
+const place=()=>{L=plan();$('top').style.height=L.H*L.U+'px';$('tag').style.top=L.nt+L.s*(L.m?1.8:1.67)+'px';$('projects').style.top=(L.first-.5)*L.U+'px';for(const i of IDS){const a=L.at[i],e=$('l-'+i);e.style.left=(a.x+L.wide/2)*L.U+'px';under(i,a.y+.12*L.k)}};
+// each label sits the same distance under its own object: LOW is how far an object reaches below its hook
+const LOW={chip:3.535,brain:3.411,phone:3.152,case:2.976,cap:2.952},under=(id,hookY)=>{const y=(hookY+LOW[id]*L.k)*L.U+(L.m?2:L.U*.13);$('l-'+id).style.top=y+'px';L.at[id].end=(y+44)/L.U};place();
 // ---------- Hover: grow the object, dim everything else, turn its label to metal ----------
 let hot=null;const heat=id=>{if(id===hot)return;if(hot)$('l-'+hot).classList.remove('hot');hot=id;const sp=$('spot');sp.classList.toggle('hot',!!id);
  if(id){const a=L.at[id];$('l-'+id).classList.add('hot');sp.style.setProperty('--x',(a.x+L.wide/2)*L.U+'px');sp.style.setProperty('--y',(a.y+2.12*L.k)*L.U+'px');sp.style.setProperty('--r',L.U*1.75*L.k+'px')}window.onheat?.(id)};
@@ -217,7 +219,7 @@ const route=()=>{const p=[],v=(x,y,z=0)=>p.push(new T.Vector3(x,-y,z)),E=L.wide/
   if(i<L.rows.length-1){v(d*(E+.12),y+.22);v(d*(E+.3),y+L.gap*.5);v(d*(E+.05),y+L.gap-.62)}else{v(d*(E-(L.m?.3:.42)),y+.02);v(d*(E-(L.m?.2:.3)),y+.5);v(d*(E-(L.m?.22:.32)),y+(L.m?.75:.95))}});
  curve=new T.CatmullRomCurve3(p,false,'centripetal');const len=curve.getLength(),seg=Math.round(len*34);if(cable){cable.geometry.dispose();s.remove(cable)}bt.repeat.set(len*9.5,5);ct.repeat.copy(bt.repeat);cable=new T.Mesh(new T.TubeGeometry(curve,seg,.085,18),cableMat);cable.castShadow=cable.receiveShadow=true;s.add(cable);if(halo){halo.geometry.dispose();s.remove(halo)}halo=new T.Mesh(new T.TubeGeometry(curve,Math.round(len*14),.24,20),haloMat);halo.renderOrder=2;s.add(halo);
  table=[];{let top=0;const y0=-curve.getPointAt(0).y,ye=L.H-.9;for(let i=0;i<=900;i++){const q=curve.getPointAt(i/900);top=Math.max(top,(-q.y-y0)/(ye-y0));table.push({u:i/900,k:.55*top+.45*i/900})}const m=table.at(-1).k;table.forEach(t=>t.k/=m)}
- const pts=curve.getSpacedPoints(1600);for(const o of objs){const a=L.at[o.id];let best=1e9,q;for(const t of pts){const e=Math.abs(t.x-a.x)*4+Math.abs(-t.y-a.y);if(e<best){best=e;q=t}}o.hang.position.copy(q);o.u=pts.indexOf(q)/1600;o.hang.scale.setScalar(L.k)}
+ const pts=curve.getSpacedPoints(1600);for(const o of objs){const a=L.at[o.id];let best=1e9,q;for(const t of pts){const e=Math.abs(t.x-a.x)*4+Math.abs(-t.y-a.y);if(e<best){best=e;q=t}}o.hang.position.copy(q);o.u=pts.indexOf(q)/1600;o.hang.scale.setScalar(L.k);under(o.id,-q.y)}
  LU.uS.value=[0,...IDS.map(i=>L.at[i].row===2?L.at[i]:L.at[i]).map((a,i)=>objs.find(o=>o.id===IDS[i]).u)];const ord=IDS.map((id,i)=>[LU.uS.value[i+1],RUN[i+1]]).sort((a,b)=>a[0]-b[0]);LU.uS.value=[0,...ord.map(o=>o[0])];LU.uC.value=[new T.Color(RUN[0]),...ord.map(o=>new T.Color(o[1]))];
  const e=curve.getPoint(1),t=curve.getTangent(1);plug.position.copy(e);plug.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),t);plug.scale.setScalar(L.m?.62:1);
  key.target.position.set(0,-L.H/2,0);key.position.set(-3.5,-L.H/2+7,9);const c=key.shadow.camera,h=L.H/2+1.5;Object.assign(c,{left:-E-1.5,right:E+1.5,top:h,bottom:-h,near:1,far:26});c.updateProjectionMatrix()};
@@ -277,7 +279,7 @@ inst(new T.BoxGeometry(.016,.0135,.014),clay,[0]);inst(new T.BoxGeometry(.006,.0
 body.add(chip,etch,tube);body.scale.setScalar(2.15);body.position.set(0,-2.15*HY-.17,.07);C.pitch.add(body);
 
 // Brain: vertex color holds groove depth (0 deep, 1 ridge)
-const B=hook('brain',3,.95,2.4);B.base=.16;const brain=(await brainP).scene;
+const B=hook('brain',2,.95,2.4);B.base=.16;const brain=(await brainP).scene;
 brain.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;
  const m=o.material=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.36,clearcoat:1,clearcoatRoughness:.07});
  m.onBeforeCompile=h=>{h.uniforms.pink=pink;h.fragmentShader='uniform vec3 pink;\n'+h.fragmentShader
@@ -320,13 +322,14 @@ const gold=new T.MeshStandardMaterial({color:0xffc64a,metalness:.85,roughness:.3
  const e=put(g,new T.TorusGeometry(.085,.03,16,48),chrome,0,.2,0);g.position.y=-.45;o.pitch.add(g);g.scale.setScalar(1)}
 }
 size();window.view=(id,y,t=0)=>{const o=objs.find(o=>o.id===id);o.yaw=y;o.tilt=t;draw()};
-const g=$('gl'),pick=e=>{const b=g.getBoundingClientRect(),x=(e.clientX-b.left)/L.U-L.wide/2,y=(e.clientY-b.top)/L.U;return objs.find(o=>{const a=L.at[o.id];return Math.abs(x-a.x)<1.35*L.k&&y>a.y+.7*L.k&&y<a.y+3.5*L.k})};
+const g=$('gl'),pick=e=>{const b=g.getBoundingClientRect(),x=(e.clientX-b.left)/L.U-L.wide/2,y=(e.clientY-b.top)/L.U;return objs.find(o=>{const a=L.at[o.id];return Math.abs(x-a.x)<1.35*L.k&&y>a.y+.7*L.k&&y<a.end+.06})};
+$('top').classList.add('one'); // the 3D scene now handles the pointer for object and label together
 g.onpointerdown=e=>{const o=pick(e);if(!o)return;drag={o,x:e.clientX,y:e.clientY};down=[e.clientX,e.clientY,o];g.setPointerCapture(e.pointerId)};
 g.onpointermove=e=>{if(!drag){const o=pick(e);g.style.cursor=o?'pointer':'';if(e.pointerType!=='touch')heat(o?o.id:null);return}const o=drag.o,dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;o.vy=dx*.008;o.yaw+=o.vy;o.vs+=dx*.0006;if(e.pointerType==='mouse')o.tilt=T.MathUtils.clamp(o.tilt+dy*.005,-.8,.5);if(still)draw()};
 g.onpointerup=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)open(down[2].id);drag=down=null};g.onpointercancel=()=>drag=down=null;
 g.addEventListener('pointerleave',e=>{if(!drag&&!e.relatedTarget?.classList?.contains('lab'))heat(null)});
-window.onheat=id=>{const o=objs.find(o=>o.id===id);if(o&&!still)o.vs+=.0075;if(still){for(const q of objs)q.spin.scale.setScalar(q.id===id?1.08:1);draw()}};
-let last=0;const go=t=>{const d=Math.min((t-last)/16.7,3);last=t;if($('top').getBoundingClientRect().bottom>0&&!$('dlg').open){for(const o of objs){if(drag?.o!==o){o.yaw+=o.vy*d;o.vy*=.95**d}o.vs+=(-o.sw*.012+Math.sin(t/1700+o.sway)*.00006)*d;o.vs*=.985**d;o.sw+=o.vs*d;o.big=(o.big??1)+((o.id===hot?1.08:1)-(o.big??1))*(1-.82**d);o.spin.scale.setScalar(o.big)}draw(d)}requestAnimationFrame(go)};if(!still)requestAnimationFrame(go);else addEventListener('scroll',()=>draw());window.FXdraw=draw;window.setFx=setFx;
+window.onheat=id=>{const o=objs.find(o=>o.id===id);if(o&&!still)o.vs+=.0075;if(still){for(const q of objs)q.spin.scale.setScalar(q.id===id?1.05:1);draw()}};
+let last=0;const go=t=>{const d=Math.min((t-last)/16.7,3);last=t;if($('top').getBoundingClientRect().bottom>0&&!$('dlg').open){for(const o of objs){if(drag?.o!==o){o.yaw+=o.vy*d;o.vy*=.95**d}o.vs+=(-o.sw*.012+Math.sin(t/1700+o.sway)*.00006)*d;o.vs*=.985**d;o.sw+=o.vs*d;o.big=(o.big??1)+((o.id===hot?1.05:1)-(o.big??1))*(1-.82**d);o.spin.scale.setScalar(o.big)}draw(d)}requestAnimationFrame(go)};if(!still)requestAnimationFrame(go);else addEventListener('scroll',()=>draw());window.FXdraw=draw;window.setFx=setFx;
 window.resize3d=size;
 }catch(e){console.error(e)}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if($('top').clientWidth!==L.W){place();build();window.resize3d?.()}},140)});
